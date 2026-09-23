@@ -90,6 +90,7 @@
 
     const multiInstanceTypes = ['Lab Test', 'Lab Tasks', 'Quiz', 'Assignment', 'Inclass Assignment'];
     const singleInstanceTypes = ['Project', 'Midterm'];
+    const customComponentType = 'Custom';
 
     const typesMeta = {
       'Project': { defaultMax: 100 },
@@ -98,7 +99,8 @@
       'Lab Tasks': { defaultMax: 100 },
       'Quiz': { defaultMax: 10 },
       'Assignment': { defaultMax: 100 },
-      'Inclass Assignment': { defaultMax: 20 }
+      'Inclass Assignment': { defaultMax: 20 },
+      'Custom': { defaultMax: 100 }
     };
 
     const gradeBoundaries = [
@@ -133,12 +135,17 @@
           bestY: null, bestX: null,
           instances: [{ id: uid(), score: 0, max: meta.defaultMax }]
         };
-      } else {
+      }
+      if (type === customComponentType) {
         return {
-          id: uid(), type, weight: 0,
+          id: uid(), type, customName: 'Enter Custom Component', weight: 0,
           score: 0, maxPoints: meta.defaultMax
         };
       }
+      return {
+        id: uid(), type, weight: 0,
+        score: 0, maxPoints: meta.defaultMax
+      };
     }
 
     function computeComponentGrade(comp) {
@@ -292,9 +299,6 @@
           
           const innerHeader = document.createElement('div');
           innerHeader.className = 'component-header';
-          const typeSpan = document.createElement('span');
-          typeSpan.className = 'component-type';
-          typeSpan.innerText = comp.type;
           const weightInput = document.createElement('input');
           weightInput.type = 'number';
           weightInput.step = '0.1';
@@ -304,7 +308,26 @@
             comp.weight = parseFloat(e.target.value) || 0;
             renderApp();
           });
-          innerHeader.appendChild(typeSpan);
+          if (comp.type === customComponentType) {
+            const customNameInput = document.createElement('input');
+            customNameInput.type = 'text';
+            customNameInput.className = 'component-custom-name';
+            customNameInput.value = comp.customName || 'Custom Component';
+            customNameInput.placeholder = 'Custom component name';
+            customNameInput.addEventListener('input', (e) => {
+              comp.customName = e.target.value || 'Custom Component';
+            });
+            customNameInput.addEventListener('change', (e) => {
+              comp.customName = e.target.value.trim() || 'Custom Component';
+              renderApp();
+            });
+            innerHeader.appendChild(customNameInput);
+          } else {
+            const typeSpan = document.createElement('span');
+            typeSpan.className = 'component-type';
+            typeSpan.innerText = comp.type;
+            innerHeader.appendChild(typeSpan);
+          }
           const weightLabel = document.createElement('span');
           weightLabel.textContent = 'Weight:';
           weightLabel.style.fontSize = '0.75rem';
@@ -423,7 +446,7 @@
         addCompDiv.style.margin = '0.8rem 0';
         const typeSelect = document.createElement('select');
         typeSelect.className = 'component-type-select';
-        const allTypes = [...singleInstanceTypes, ...multiInstanceTypes];
+        const allTypes = [...singleInstanceTypes, ...multiInstanceTypes, customComponentType];
         allTypes.forEach(opt => {
           const option = document.createElement('option');
           option.value = opt;

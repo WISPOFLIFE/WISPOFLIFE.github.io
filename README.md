@@ -1,2 +1,28 @@
-# calculy
-A free web tool called Calculy that helps you figure out exactly what score you need on your final exam to reach your target grade.
+# Calculy
+
+Calculy is a lightweight grade calculator for students who want to quickly estimate what they need on a final exam to reach their target course grade.
+
+## What it does
+
+- Track current assignment, quiz, project, and exam scores
+- Add custom grading categories with your own labels
+- Set final exam weight and calculate required final scores
+- See the grade needed for each letter grade threshold
+- Store your work locally in the browser
+
+## Features
+
+- Simple, clean interface for fast grade planning
+- Supports multiple subjects and grading components
+- Custom component names for flexible course tracking
+- Instant grade calculations as you update values
+
+## Tech stack
+
+- HTML
+- CSS
+- JavaScript
+
+## Purpose
+
+This project helps students make smarter decisions about finals by showing exactly what score is required to reach a desired grade without doing the math manually.

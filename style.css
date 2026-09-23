@@ -500,6 +500,14 @@ h1 {
       font-size: 0.8rem;
       font-weight: 500;
     }
+    .component-custom-name {
+      padding: 0.35rem 0.7rem;
+      border: 1px solid #ddd;
+      border-radius: 2rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      min-width: 140px;
+    }
     .component-weight {
       width: 90px;
       padding: 0.3rem 0.5rem;
